@@ -26,12 +26,13 @@ def write_rows(rows, path):
 def read_rows(path):
     """Read a fusorigin run TSV back, with numeric fields needed by cohort."""
     rows = []
-    for r in csv.DictReader(open(path), delimiter="\t"):
-        r["rna_reads"] = int(r["rna_reads"])
-        for k in ("dna_bp_A", "dna_bp_B"):
-            r[k] = None if r[k] == "NA" else int(r[k])
-        r["flags"] = None if r["flags"] == "NA" else r["flags"]
-        rows.append(r)
+    with open(path) as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            r["rna_reads"] = int(r["rna_reads"])
+            for k in ("dna_bp_A", "dna_bp_B"):
+                r[k] = None if r[k] == "NA" else int(r[k])
+            r["flags"] = None if r["flags"] == "NA" else r["flags"]
+            rows.append(r)
     return rows
 
 
