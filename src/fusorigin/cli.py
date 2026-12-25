@@ -16,6 +16,7 @@ from .origin import COLUMNS, evaluate, add_recurrence, group_events
 
 
 def write_rows(rows, path):
+    """Write rows as TSV with COLUMNS; None becomes NA."""
     with open(path, "w") as o:
         o.write("\t".join(COLUMNS) + "\n")
         for r in rows:
@@ -23,6 +24,7 @@ def write_rows(rows, path):
 
 
 def read_rows(path):
+    """Read a fusorigin run TSV back, with numeric fields needed by cohort."""
     rows = []
     for r in csv.DictReader(open(path), delimiter="\t"):
         r["rna_reads"] = int(r["rna_reads"])
@@ -34,6 +36,7 @@ def read_rows(path):
 
 
 def cmd_run(a):
+    """Merge calls, evaluate each fusion against tumour (and normal) DNA, group isoforms into events."""
     sets = []
     for spec in a.calls:
         kind, path = spec.split(":", 1)
@@ -110,6 +113,7 @@ def cmd_snps(a):
 
 
 def cmd_cohort(a):
+    """Concatenate samples and flag DNA junctions found in more than one."""
     rows = {}
     for spec in a.samples:
         name, path = spec.split("=", 1)
