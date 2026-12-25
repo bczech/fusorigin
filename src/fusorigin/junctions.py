@@ -17,6 +17,7 @@ def query_span(aln):
 
 
 def parse_cigar(cig):
+    """CIGAR string to a list of (operation, length)."""
     ops, num = [], ""
     for ch in cig:
         if ch.isdigit():
@@ -142,6 +143,7 @@ def find_junctions(bam, win_a, win_b, min_mapq=20, min_del=1000, max_insert=1000
 
 
 def junction_type(res, min_reads=3, min_insert=50):
+    """direct, deletion, insertion, chain or none, from the output of find_junctions."""
     if res["reads"] >= min_reads:
         if res["deletion_reads"] * 2 >= res["reads"]:
             return "deletion"
