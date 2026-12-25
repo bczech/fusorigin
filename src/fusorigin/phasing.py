@@ -4,6 +4,8 @@ import pysam
 
 
 class PhasedSNPs:
+    """Phased heterozygous biallelic SNVs from a VCF (first sample), indexed by chromosome and 0-based position."""
+
     def __init__(self, vcf):
         self.tab = defaultdict(dict)  # chrom -> pos0 -> (ref, alt, ps, hap_of_alt)
         if vcf is None:
@@ -18,6 +20,7 @@ class PhasedSNPs:
             self.tab[rec.chrom][rec.pos - 1] = (rec.ref, rec.alts[0], s["PS"], 1 if gt[0] == 1 else 2)
 
     def count_near(self, chrom, pos, win):
+        """Number of phased SNPs within win bp of pos."""
         return sum(1 for p in self.tab.get(chrom, {}) if abs(p - pos) <= win)
 
     def votes(self, aln, region=None):
@@ -63,6 +66,7 @@ def majority(calls):
 
 
 def concordance(rna, dna):
+    """'yes' or 'no' if RNA and DNA haplotypes are in the same phase set, otherwise None."""
     if rna[0] is None or dna[0] is None or rna[0] != dna[0]:
         return None
     return "yes" if rna[1] == dna[1] else "no"
