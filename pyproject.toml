@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusprov"
+version = "0.1.0"
+description = "Genomic provenance of long-read RNA fusion transcripts from matched long-read DNA"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Bartosz Czech"}]
+requires-python = ">=3.9"
+dependencies = ["pysam>=0.21"]
+
+[project.urls]
+Homepage = "https://github.com/bczech/fusprov"
+
+[project.scripts]
+fusprov = "fusprov.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
