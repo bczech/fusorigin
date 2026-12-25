@@ -4,6 +4,8 @@ from collections import defaultdict
 
 
 class GeneIndex:
+    """Gene spans (first to last exon) per chromosome, read from a GTF or GTF.gz."""
+
     def __init__(self, gtf, chroms=None):
         genes = defaultdict(lambda: [None, None, None])  # chrom, start, end
         opener = gzip.open if str(gtf).endswith(".gz") else open
@@ -25,6 +27,7 @@ class GeneIndex:
             self.by_chrom[c].append((s, e))
 
     def genes_at(self, chrom, pos, tol=10):
+        """Spans of all genes overlapping pos (with tol bp of slack)."""
         return [(s, e) for s, e in self.by_chrom.get(chrom, ()) if s - tol <= pos <= e + tol]
 
 
