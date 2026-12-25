@@ -1,4 +1,4 @@
-# Output of `fusprov run`
+# Output of `fusorigin run`
 
 One tab-separated row per fusion transcript (after merging calls from all callers). Missing values are `NA`.
 Partner A is the 5' partner as reported by the caller.
@@ -29,4 +29,4 @@ Partner A is the 5' partner as reported by the caller.
 | `hap_concordance_A`, `hap_concordance_B` | `yes` if RNA and DNA give the same haplotype in the same phase set. |
 | `het_snps_A`, `het_snps_B` | Phased heterozygous SNPs within 150 kb of each RNA breakpoint. |
 | `class` | `somatic_sv`, `germline_sv`, `likely_germline_sv`, `dna_supported` (junction found, origin unknown) or `no_dna_junction`. |
-| `flags` | `readthrough_candidate` (no junction, partners within 300 kb), `weak_dna` (1-2 junction reads), `recurrent_in:...` (from `fusprov cohort`). |
+| `flags` | `readthrough_candidate` (no junction, partners within 300 kb), `weak_dna` (1-2 junction reads), `recurrent_in:...` (from `fusorigin cohort`). |
