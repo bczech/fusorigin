@@ -12,7 +12,7 @@ from .annotation import GeneIndex
 from .calls import READERS, merge
 from .germline import PopulationSVs, SegDups
 from .phasing import PhasedSNPs
-from .provenance import COLUMNS, evaluate, add_recurrence, group_events
+from .origin import COLUMNS, evaluate, add_recurrence, group_events
 
 
 def write_rows(rows, path):

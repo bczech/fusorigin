@@ -1,4 +1,4 @@
-from fusorigin.provenance import group_events
+from fusorigin.origin import group_events
 
 
 def test_group_events():

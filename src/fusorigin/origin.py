@@ -1,4 +1,4 @@
-"""Per-fusion provenance: DNA junction in tumour (and normal), event type, haplotype of origin, classification."""
+"""Per-fusion origin: DNA junction in tumour (and normal), event type, haplotype, classification."""
 import statistics
 from collections import Counter, defaultdict
 
