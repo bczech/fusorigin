@@ -1,4 +1,4 @@
-from fusprov.junctions import junction_end, junction_type, parse_cigar, query_span, sa_segments
+from fusorigin.junctions import junction_end, junction_type, parse_cigar, query_span, sa_segments
 
 
 def test_query_span_forward_and_reverse(aln):

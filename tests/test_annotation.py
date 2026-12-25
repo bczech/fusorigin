@@ -1,4 +1,4 @@
-from fusprov.annotation import search_window
+from fusorigin.annotation import search_window
 
 
 class Genes:

@@ -1,6 +1,6 @@
 import pytest
 
-from fusprov.phasing import call, majority
+from fusorigin.phasing import call, majority
 
 
 def test_call_and_majority():

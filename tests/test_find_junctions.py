@@ -1,6 +1,6 @@
 import pysam
 
-from fusprov.junctions import find_junctions
+from fusorigin.junctions import find_junctions
 
 
 def write_bam(path, reads):

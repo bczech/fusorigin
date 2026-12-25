@@ -1,4 +1,4 @@
-from fusprov.germline import PopulationSVs, SegDups
+from fusorigin.germline import PopulationSVs, SegDups
 
 
 def test_population_and_segdups(tmp_path):

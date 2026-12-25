@@ -1,4 +1,4 @@
-from fusprov.calls import Fusion, merge, same_event
+from fusorigin.calls import Fusion, merge, same_event
 
 
 def test_merge_callers():
