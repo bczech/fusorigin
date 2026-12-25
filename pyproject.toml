@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fusorigin"
 version = "0.1.0"
-description = "Genomic provenance of long-read RNA fusion transcripts from matched long-read DNA"
+description = "Genomic origin of long-read RNA fusion transcripts from matched long-read DNA"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Bartosz Czech"}]
@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = ["pysam>=0.21"]
 
 [project.urls]
-Homepage = "https://github.com/bczech/fusprov"
+Homepage = "https://github.com/bczech/fusorigin"
 
 [project.scripts]
 fusorigin = "fusorigin.cli:main"
