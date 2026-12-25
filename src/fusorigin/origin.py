@@ -16,6 +16,7 @@ COLUMNS = ["event", "isoforms", "id", "callers", "genes", "rna_reads", "chr_A", 
 
 
 def _side_regions(f):
+    """Region on each side used for RNA haplotype votes; for intrachromosomal pairs it stops halfway to the partner."""
     regs = []
     bps = ((f.chr1, f.pos1), (f.chr2, f.pos2))
     for k, (c, p) in enumerate(bps):
@@ -58,6 +59,7 @@ def rna_evidence(f, rna_alns, snps):
 
 
 def evaluate(f, rna_alns, tumour, normal, genes, snps, min_reads=3, pop=None, segdups=None):
+    """One output row (dict keyed by COLUMNS, without event and isoforms) for fusion f."""
     rA, rB, lost = rna_evidence(f, rna_alns, snps)
     wa = search_window(genes, f.chr1, f.pos1, lost[0])
     wb = search_window(genes, f.chr2, f.pos2, lost[1])
