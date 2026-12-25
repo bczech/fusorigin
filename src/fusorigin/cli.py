@@ -39,7 +39,7 @@ def cmd_run(a):
         kind, path = spec.split(":", 1)
         sets.append(READERS[kind](path, min_reads=a.min_rna_reads))
     fusions = merge(sets)
-    print(f"[fusprov] {len(fusions)} fusion events from {len(sets)} call set(s)", file=sys.stderr)
+    print(f"[fusorigin] {len(fusions)} fusion events from {len(sets)} call set(s)", file=sys.stderr)
     names = set().union(*(f.reads for f in fusions)) if fusions else set()
     rna_alns = defaultdict(list)
     for aln in pysam.AlignmentFile(a.rna).fetch(until_eof=True):
@@ -57,7 +57,7 @@ def cmd_run(a):
     n = defaultdict(int)
     for r in {r["event"]: r for r in rows}.values():
         n[r["class"]] += 1
-    print(f"[fusprov] {len(rows)} transcripts in {sum(n.values())} events: " + ", ".join(f"{k}={v}" for k, v in sorted(n.items())), file=sys.stderr)
+    print(f"[fusorigin] {len(rows)} transcripts in {sum(n.values())} events: " + ", ".join(f"{k}={v}" for k, v in sorted(n.items())), file=sys.stderr)
 
 
 def cmd_regions(a):
@@ -123,18 +123,18 @@ def cmd_cohort(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="fusprov", description=__doc__)
+    p = argparse.ArgumentParser(prog="fusorigin", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sp = p.add_subparsers(dest="cmd", required=True)
     calls_help = "fusion calls as KIND:PATH (KIND: pbfusion, ctat, generic); repeatable"
 
-    r = sp.add_parser("run", help="provenance of fusion transcripts in one sample")
+    r = sp.add_parser("run", help="genomic origin of fusion transcripts in one sample")
     r.add_argument("--calls", action="append", required=True, help=calls_help)
     r.add_argument("--rna", required=True, help="long-read RNA BAM the calls were made from")
     r.add_argument("--dna", required=True, help="tumour long-read DNA BAM (indexed)")
     r.add_argument("--normal", help="matched normal long-read DNA BAM (indexed)")
     r.add_argument("--gtf", required=True)
-    r.add_argument("--phased-vcf", help="phased heterozygous SNPs (fusprov snps)")
+    r.add_argument("--phased-vcf", help="phased heterozygous SNPs (fusorigin snps)")
     r.add_argument("--population-sv", action="append", help="population SV VCF (e.g. HGSVC3 GRCh38 insdel/inv); repeatable")
     r.add_argument("--segdups", help="UCSC genomicSuperDups.txt.gz for the same assembly")
     r.add_argument("--min-rna-reads", type=int, default=3)
@@ -161,7 +161,7 @@ def main(argv=None):
     s.set_defaults(func=cmd_snps)
 
     c = sp.add_parser("cohort", help="combine samples and flag recurrent DNA junctions")
-    c.add_argument("samples", nargs="+", help="NAME=fusprov_run_output.tsv")
+    c.add_argument("samples", nargs="+", help="NAME=fusorigin_run_output.tsv")
     c.add_argument("-o", "--out", required=True)
     c.set_defaults(func=cmd_cohort)
 
