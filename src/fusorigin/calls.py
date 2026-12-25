@@ -7,6 +7,8 @@ MAIN_CHROM = re.compile(r"chr[0-9XY]+")
 
 @dataclass
 class Fusion:
+    """One fusion call: two RNA breakpoints, supporting read names and the callers that reported it."""
+
     id: str
     genes: str
     chr1: str
@@ -18,10 +20,12 @@ class Fusion:
 
     @property
     def rc(self):
+        """Number of supporting reads."""
         return len(self.reads)
 
 
 def read_pbfusion(path, min_reads=3, drop_low=True):
+    """pbfusion *.breakpoints.groups.bed; keeps FUSION calls on main chromosomes, without LOW confidence by default."""
     out = []
     for line in open(path):
         if line.startswith("#"):
