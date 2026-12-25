@@ -16,7 +16,7 @@ A fusion transcript alone does not say how it arose. For each fusion, fusprov:
 pip install .
 ```
 
-fusprov needs Python 3.9 or newer and pysam. `fusprov snps` also calls `bcftools` and `whatshap`, which must be on `PATH`.
+fusprov needs Python 3.11 or newer and pysam. `fusprov snps` also calls `bcftools` and `whatshap`, which must be on `PATH`.
 
 ## Usage
 

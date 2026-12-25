@@ -9,7 +9,7 @@ description = "Genomic provenance of long-read RNA fusion transcripts from match
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Bartosz Czech"}]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = ["pysam>=0.21"]
 
 [project.urls]
