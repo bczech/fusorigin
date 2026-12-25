@@ -1,8 +1,8 @@
-# fusprov
+# fusorigin
 
 Genomic origin of fusion transcripts called from long-read RNA, using long-read DNA (PacBio HiFi or ONT) of the same sample.
 
-A fusion transcript alone does not say how it arose. For each fusion, fusprov:
+A fusion transcript alone does not say how it arose. For each fusion, fusorigin:
 
 - searches the tumour DNA for the junction, in a window oriented by the RNA alignment (from the breakpoint to the end of the gene on the side lost from the transcript);
 - reports the junction and its type: direct, deletion, templated insertion or a chain through other segments;
@@ -16,24 +16,24 @@ A fusion transcript alone does not say how it arose. For each fusion, fusprov:
 pip install .
 ```
 
-fusprov needs Python 3.11 or newer and pysam. `fusprov snps` also calls `bcftools` and `whatshap`, which must be on `PATH`.
+fusorigin needs Python 3.11 or newer and pysam. `fusorigin snps` also calls `bcftools` and `whatshap`, which must be on `PATH`.
 
 ## Usage
 
 ```
 # DNA regions to extract (or stream) from whole-genome BAMs
-fusprov regions --calls pbfusion:S.breakpoints.groups.bed --calls ctat:S.ctat.tsv -o S.regions.bed
+fusorigin regions --calls pbfusion:S.breakpoints.groups.bed --calls ctat:S.ctat.tsv -o S.regions.bed
 
 # heterozygous SNPs in those regions, phased with WhatsHap
-fusprov snps --dna tumour.bam --reference GRCh38.fa --regions S.regions.bed --out-prefix S
+fusorigin snps --dna tumour.bam --reference GRCh38.fa --regions S.regions.bed --out-prefix S
 
 # one row per fusion transcript
-fusprov run --calls pbfusion:S.breakpoints.groups.bed --calls ctat:S.ctat.tsv \
+fusorigin run --calls pbfusion:S.breakpoints.groups.bed --calls ctat:S.ctat.tsv \
     --rna S.rna.bam --dna tumour.bam --normal normal.bam \
-    --gtf gencode.gtf.gz --phased-vcf S.phased.vcf.gz -o S.fusprov.tsv
+    --gtf gencode.gtf.gz --phased-vcf S.phased.vcf.gz -o S.fusorigin.tsv
 
 # several samples; flags junctions found in more than one
-fusprov cohort A=A.fusprov.tsv B=B.fusprov.tsv -o cohort.tsv
+fusorigin cohort A=A.fusorigin.tsv B=B.fusorigin.tsv -o cohort.tsv
 ```
 
 Call sets are given as `KIND:PATH`, where `KIND` is `pbfusion` (`*.breakpoints.groups.bed`), `ctat`
@@ -43,7 +43,7 @@ Without a matched normal, add a population SV catalogue and segmental duplicatio
 GRCh38 release and UCSC `genomicSuperDups`:
 
 ```
-fusprov run ... \
+fusorigin run ... \
     --population-sv variants_GRCh38_sv_insdel_sym_HGSVC2024v1.0.vcf.gz \
     --population-sv variants_GRCh38_sv_inv_sym_HGSVC2024v1.0.vcf.gz \
     --segdups genomicSuperDups.txt.gz
