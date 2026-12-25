@@ -27,18 +27,19 @@ class Fusion:
 def read_pbfusion(path, min_reads=3, drop_low=True):
     """pbfusion *.breakpoints.groups.bed; keeps FUSION calls on main chromosomes, without LOW confidence by default."""
     out = []
-    for line in open(path):
-        if line.startswith("#"):
-            continue
-        f = line.rstrip("\n").split("\t")
-        info = dict(kv.split("=", 1) for kv in f[10].split(";") if "=" in kv)
-        extra = dict(kv.split("=", 1) for kv in f[11].split(";") if "=" in kv)
-        if not info.get("CL", "").startswith("FUSION") or (drop_low and f[7] == "LOW"):
-            continue
-        reads = set(extra.get("RN", "").split(",")) - {""}
-        if len(reads) < min_reads or not (MAIN_CHROM.fullmatch(f[0]) and MAIN_CHROM.fullmatch(f[3])):
-            continue
-        out.append(Fusion(f[6], info.get("GN", "NA"), f[0], int(f[1]), f[3], int(f[4]), reads, {"pbfusion"}))
+    with open(path) as fh:
+        for line in fh:
+            if line.startswith("#"):
+                continue
+            f = line.rstrip("\n").split("\t")
+            info = dict(kv.split("=", 1) for kv in f[10].split(";") if "=" in kv)
+            extra = dict(kv.split("=", 1) for kv in f[11].split(";") if "=" in kv)
+            if not info.get("CL", "").startswith("FUSION") or (drop_low and f[7] == "LOW"):
+                continue
+            reads = set(extra.get("RN", "").split(",")) - {""}
+            if len(reads) < min_reads or not (MAIN_CHROM.fullmatch(f[0]) and MAIN_CHROM.fullmatch(f[3])):
+                continue
+            out.append(Fusion(f[6], info.get("GN", "NA"), f[0], int(f[1]), f[3], int(f[4]), reads, {"pbfusion"}))
     return out
 
 
