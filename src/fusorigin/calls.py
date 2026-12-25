@@ -76,6 +76,7 @@ READERS = {"pbfusion": read_pbfusion, "ctat": read_ctat, "generic": read_generic
 
 
 def same_event(a, b, tol=5000):
+    """True if both breakpoints of a and b are within tol bp, in either partner order."""
     for c1, p1, c2, p2 in ((b.chr1, b.pos1, b.chr2, b.pos2), (b.chr2, b.pos2, b.chr1, b.pos1)):
         if a.chr1 == c1 and abs(a.pos1 - p1) <= tol and a.chr2 == c2 and abs(a.pos2 - p2) <= tol:
             return True
