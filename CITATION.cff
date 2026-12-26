@@ -4,7 +4,7 @@ title: "fusorigin: genomic origin of fusion transcripts from matched long-read R
 authors:
   - family-names: Czech
     given-names: Bartosz
-    affiliation: "Department of Genetics, Wrocław University of Environmental and Life Sciences"
+    affiliation: "Wrocław University of Environmental and Life Sciences, Department of Genetics"
     orcid: "https://orcid.org/0000-0002-9908-3007"
 license: MIT
 repository-code: "https://github.com/bczech/fusorigin"
