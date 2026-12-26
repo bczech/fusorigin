@@ -49,7 +49,7 @@ fusorigin run ... \
     --segdups genomicSuperDups.txt.gz
 ```
 
-The output columns are described in [docs/output.md](docs/output.md).
+The output columns are described in [docs/output.md](docs/output.md) and the method in [docs/method.md](docs/method.md).
 
 ## Licence
 
