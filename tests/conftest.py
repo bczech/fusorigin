@@ -9,7 +9,7 @@ def make_aln(ref_id, pos, cigar, reverse=False, sa=None, header=None):
     a.reference_id = ref_id
     a.reference_start = pos
     a.cigarstring = cigar
-    n = sum(l for op, l in a.cigartuples if op in (0, 1, 4, 7, 8))
+    n = sum(k for op, k in a.cigartuples if op in (0, 1, 4, 7, 8))
     a.query_sequence = "A" * n
     a.is_reverse = reverse
     a.mapping_quality = 60
