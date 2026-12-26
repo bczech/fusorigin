@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use fusorigin, please cite it as below."
+title: "fusorigin: genomic origin of fusion transcripts from matched long-read RNA and DNA"
+authors:
+  - family-names: Czech
+    given-names: Bartosz
+    affiliation: "Wrocław University of Environmental and Life Sciences"
+license: MIT
+repository-code: "https://github.com/bczech/fusorigin"
+version: 0.1.0
