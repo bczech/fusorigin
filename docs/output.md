@@ -30,4 +30,4 @@ Partner A is the 5' partner as reported by the caller.
 | `hap_concordance_A`, `hap_concordance_B` | `yes` if RNA and DNA give the same haplotype in the same phase set. |
 | `het_snps_A`, `het_snps_B` | Phased heterozygous SNPs within 150 kb of each RNA breakpoint. |
 | `class` | `somatic_sv`, `germline_sv`, `likely_germline_sv`, `dna_supported` (junction found; origin ambiguous, unknown or no normal) or `no_dna_junction`. |
-| `flags` | `readthrough_candidate` (no junction, partners within 300 kb), `weak_dna` (no junction, but 1-2 junction or chain reads), `low_normal_depth`, `recurrent_in:...` (from `fusorigin cohort`). |
+| `flags` | `readthrough_candidate` (no junction, partners within 300 kb), `weak_dna` (no junction, but 1-2 junction or chain reads), `other_orientation_junction:N` (no junction in the orientation the transcript needs, but N reads join the two windows in another orientation, e.g. the reciprocal junction), `low_normal_depth`, `recurrent_in:...` (from `fusorigin cohort`). |

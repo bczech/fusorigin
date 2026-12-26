@@ -56,3 +56,11 @@ def test_orientation(tmp_path):
     assert find_junctions(bam, win_a, win_b, ("right", "left"))["reads"] == 3
     assert find_junctions(bam, win_a, win_b, ("left", "right"))["reads"] == 3  # the swapped reading also fits
     assert find_junctions(bam, win_a, win_b, ("right", "right"))["reads"] == 0
+
+
+def test_junction_in_other_orientation_is_flagged(tmp_path):
+    tumour = [x for i in range(3) for x in split_read(f"t{i}", 150_000, 450_000)]
+    t = write_bam2(tmp_path / "t.bam", tumour)
+    rna = {f"q{i}": [segment(f"q{i}", 0, 150_000, "500M500S"), segment(f"q{i}", 1, 449_500, "500S500M")] for i in range(1, 4)}
+    row = evaluate(FUS, rna, t, None, NoGenes(), PhasedSNPs(None))
+    assert (row["dna_type"], row["flags"]) == ("none", "other_orientation_junction:3")

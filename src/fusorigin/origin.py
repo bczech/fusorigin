@@ -105,6 +105,10 @@ def evaluate(f, rna_alns, tumour, normal, genes, snps, min_reads=3, pop=None, se
     else:
         cls = "somatic_sv" if origin == "somatic" else "dna_supported"
     flags = []
+    if jtype == "none" and any(lost):
+        other = find_junctions(tumour, wa, wb)
+        if other["reads"] >= min_reads:
+            flags.append(f"other_orientation_junction:{other['reads']}")
     if jtype == "none" and f.chr1 == f.chr2 and abs(f.pos1 - f.pos2) < 300000:
         flags.append("readthrough_candidate")
     if jtype == "none" and (t["reads"] or t["chain_reads"]):
