@@ -1,6 +1,6 @@
 """Per-fusion origin: DNA junction in tumour (and normal), event type, haplotype, classification."""
 import statistics
-from collections import Counter, defaultdict
+from collections import Counter
 
 from .annotation import search_window
 from .junctions import find_junctions, junction_type
