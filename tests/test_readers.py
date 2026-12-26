@@ -30,3 +30,10 @@ def test_read_pbfusion_skips_low_and_non_fusion(tmp_path):
     p.write_text("#header\n" + row("FUSION", "HIGH", "BP1") + row("FUSION", "LOW", "BP2") + row("READTHROUGH", "HIGH", "BP3"))
     assert [c.id for c in read_pbfusion(str(p))] == ["BP1"]
     assert {c.id for c in read_pbfusion(str(p), drop_low=False)} == {"BP1", "BP2"}
+
+
+def test_read_ctat_skips_blank_lines(tmp_path):
+    p = tmp_path / "c.tsv"
+    p.write_text("#FusionName\tLeftGene\tLeftBreakpoint\tRightGene\tRightBreakpoint\tLR_accessions\n"
+                 "A--B\tA^x\tchr1:100:+\tB^y\tchr2:500:+\tr1,r2,r3\n\n")
+    assert len(read_ctat(str(p))) == 1

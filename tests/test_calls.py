@@ -9,3 +9,10 @@ def test_merge_callers():
     m = merge([[a], [b, c]])
     assert len(m) == 2
     assert m[0].callers == {"pbfusion", "ctat-LR-fusion"} and m[0].rc == 4
+
+
+def test_same_caller_calls_are_not_merged():
+    i1 = Fusion("i1", "X,Y", "chr1", 100_000, "chr2", 500_000, {"a", "b", "c"}, {"pbfusion"})
+    i2 = Fusion("i2", "X,Y", "chr1", 103_000, "chr2", 500_000, {"d", "e", "f"}, {"pbfusion"})
+    rec = Fusion("rec", "Y,X", "chr2", 501_000, "chr1", 101_000, {"g", "h", "i"}, {"pbfusion"})
+    assert len(merge([[i1, i2, rec]])) == 3
