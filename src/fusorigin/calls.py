@@ -2,7 +2,7 @@
 import re
 from dataclasses import dataclass, field
 
-MAIN_CHROM = re.compile(r"chr[0-9XY]+")
+MAIN_CHROM = re.compile(r"(chr)?([0-9]+|X|Y)")
 
 
 @dataclass
@@ -48,7 +48,12 @@ def read_ctat(path, min_reads=3):
     out = []
     with open(path) as fh:
         hdr = fh.readline().lstrip("#").rstrip("\n").split("\t")
+        missing = {"LeftGene", "LeftBreakpoint", "RightGene", "RightBreakpoint", "LR_accessions"} - set(hdr)
+        if missing:
+            raise ValueError(f"{path}: not a ctat-LR-fusion table, missing columns {', '.join(sorted(missing))}")
         for i, line in enumerate(fh):
+            if not line.strip():
+                continue
             d = dict(zip(hdr, line.rstrip("\n").split("\t"), strict=False))
             c1, p1 = d["LeftBreakpoint"].split(":")[:2]
             c2, p2 = d["RightBreakpoint"].split(":")[:2]
@@ -67,8 +72,10 @@ def read_generic(path, min_reads=3):
         hdr = fh.readline().rstrip("\n").split("\t")
         for line in fh:
             d = dict(zip(hdr, line.rstrip("\n").split("\t"), strict=False))
+            if not line.strip():
+                continue
             reads = set(d["reads"].split(",")) - {""}
-            if len(reads) >= min_reads:
+            if len(reads) >= min_reads and MAIN_CHROM.fullmatch(d["chr1"]) and MAIN_CHROM.fullmatch(d["chr2"]):
                 caller = {d.get("caller", "generic")}
                 out.append(Fusion(d["id"], d["genes"], d["chr1"], int(d["pos1"]), d["chr2"], int(d["pos2"]), reads, caller))
     return out
@@ -86,12 +93,15 @@ def same_event(a, b, tol=5000):
 
 
 def merge(call_sets, tol=5000):
-    """Merge calls from several callers; breakpoints within tol bp (either orientation) are one event."""
+    """Merge calls from different callers whose breakpoints agree within tol bp (either partner order).
+
+    Calls from the same caller are never merged, so isoforms and reciprocal fusions stay separate rows.
+    """
     merged = []
     for calls in call_sets:
         for c in sorted(calls, key=lambda c: -c.rc):
             for m in merged:
-                if same_event(m, c, tol):
+                if not (m.callers & c.callers) and same_event(m, c, tol):
                     m.reads |= c.reads
                     m.callers |= c.callers
                     break
