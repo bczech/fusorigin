@@ -15,7 +15,7 @@ class PhasedSNPs:
             if not s.phased or len(rec.alts or ()) != 1 or len(rec.ref) != 1 or len(rec.alts[0]) != 1:
                 continue
             gt = s["GT"]
-            if sorted(gt) != [0, 1] or "PS" not in s or s["PS"] is None:
+            if None in gt or sorted(gt) != [0, 1] or "PS" not in s or s["PS"] is None:
                 continue
             self.tab[rec.chrom][rec.pos - 1] = (rec.ref, rec.alts[0], s["PS"], 1 if gt[0] == 1 else 2)
 
@@ -23,15 +23,15 @@ class PhasedSNPs:
         """Number of phased SNPs within win bp of pos."""
         return sum(1 for p in self.tab.get(chrom, {}) if abs(p - pos) <= win)
 
-    def votes(self, aln, region=None):
+    def votes(self, aln, region=None, min_baseq=10):
         """Counter of (phase_set, haplotype) supported by bases of one alignment, optionally within region."""
         c = Counter()
         tab = self.tab.get(aln.reference_name)
         if not tab or aln.query_sequence is None or (region and region[0] != aln.reference_name):
             return c
-        seq = aln.query_sequence
+        seq, qual = aln.query_sequence, aln.query_qualities
         for q, r in aln.get_aligned_pairs(matches_only=True):
-            if r in tab and (region is None or region[1] <= r <= region[2]):
+            if r in tab and (region is None or region[1] <= r <= region[2]) and (qual is None or qual[q] >= min_baseq):
                 ref, alt, ps, hap_alt = tab[r]
                 if seq[q] == alt:
                     c[(ps, hap_alt)] += 1
