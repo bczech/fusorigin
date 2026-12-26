@@ -49,7 +49,7 @@ def read_ctat(path, min_reads=3):
     with open(path) as fh:
         hdr = fh.readline().lstrip("#").rstrip("\n").split("\t")
         for i, line in enumerate(fh):
-            d = dict(zip(hdr, line.rstrip("\n").split("\t")))
+            d = dict(zip(hdr, line.rstrip("\n").split("\t"), strict=False))
             c1, p1 = d["LeftBreakpoint"].split(":")[:2]
             c2, p2 = d["RightBreakpoint"].split(":")[:2]
             reads = set(d["LR_accessions"].split(",")) - {""}
@@ -66,10 +66,11 @@ def read_generic(path, min_reads=3):
     with open(path) as fh:
         hdr = fh.readline().rstrip("\n").split("\t")
         for line in fh:
-            d = dict(zip(hdr, line.rstrip("\n").split("\t")))
+            d = dict(zip(hdr, line.rstrip("\n").split("\t"), strict=False))
             reads = set(d["reads"].split(",")) - {""}
             if len(reads) >= min_reads:
-                out.append(Fusion(d["id"], d["genes"], d["chr1"], int(d["pos1"]), d["chr2"], int(d["pos2"]), reads, {d.get("caller", "generic")}))
+                caller = {d.get("caller", "generic")}
+                out.append(Fusion(d["id"], d["genes"], d["chr1"], int(d["pos1"]), d["chr2"], int(d["pos2"]), reads, caller))
     return out
 
 
