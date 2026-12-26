@@ -61,7 +61,8 @@ def cmd_run(a):
     n = defaultdict(int)
     for r in {r["event"]: r for r in rows}.values():
         n[r["class"]] += 1
-    print(f"[fusorigin] {len(rows)} transcripts in {sum(n.values())} events: " + ", ".join(f"{k}={v}" for k, v in sorted(n.items())), file=sys.stderr)
+    summary = ", ".join(f"{k}={v}" for k, v in sorted(n.items()))
+    print(f"[fusorigin] {len(rows)} transcripts in {sum(n.values())} events: {summary}", file=sys.stderr)
 
 
 def cmd_regions(a):
