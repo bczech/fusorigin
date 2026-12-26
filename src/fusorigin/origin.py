@@ -58,6 +58,11 @@ def rna_evidence(f, rna_alns, snps):
     return majority(calls[0]), majority(calls[1]), lost
 
 
+def _hap(m):
+    """phase_set:haplotype(reads), or None."""
+    return None if m[0] is None else f"{m[0]}:{m[1]}({m[2]})"
+
+
 def evaluate(f, rna_alns, tumour, normal, genes, snps, min_reads=3, pop=None, segdups=None):
     """One output row (dict keyed by COLUMNS, without event and isoforms) for fusion f."""
     rA, rB, lost = rna_evidence(f, rna_alns, snps)
@@ -96,7 +101,6 @@ def evaluate(f, rna_alns, tumour, normal, genes, snps, min_reads=3, pop=None, se
         flags.append("readthrough_candidate")
     if 0 < t["reads"] < min_reads or 0 < t["chain_reads"] < min_reads:
         flags.append("weak_dna")
-    hap = lambda m: None if m[0] is None else f"{m[0]}:{m[1]}({m[2]})"
     row = {"id": f.id, "callers": ",".join(sorted(f.callers)), "genes": f.genes, "rna_reads": f.rc,
            "chr_A": f.chr1, "pos_A": f.pos1, "chr_B": f.chr2, "pos_B": f.pos2,
            "window_A": f"{wa[0]}:{wa[1]}-{wa[2]}", "window_B": f"{wb[0]}:{wb[1]}-{wb[2]}",
@@ -105,7 +109,7 @@ def evaluate(f, rna_alns, tumour, normal, genes, snps, min_reads=3, pop=None, se
            "dna_dist_B": None if t["bp_b"] is None else abs(t["bp_b"] - f.pos2),
            "insert_bp": t["insert"], "chain": t["chain"], "chain_reads": t["chain_reads"],
            "normal_reads": n_reads, "population_sv": pop_sv, "segdup": sd, "origin": origin,
-           "rna_hap_A": hap(rA), "rna_hap_B": hap(rB), "dna_hap_A": hap(dA), "dna_hap_B": hap(dB),
+           "rna_hap_A": _hap(rA), "rna_hap_B": _hap(rB), "dna_hap_A": _hap(dA), "dna_hap_B": _hap(dB),
            "dna_bridging_reads": bridging, "hap_concordance_A": concordance(rA, dA), "hap_concordance_B": concordance(rB, dB),
            "het_snps_A": snps.count_near(f.chr1, f.pos1, RNA_WIN), "het_snps_B": snps.count_near(f.chr2, f.pos2, RNA_WIN),
            "class": cls, "flags": ",".join(flags) or None}
