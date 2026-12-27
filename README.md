@@ -51,6 +51,8 @@ fusorigin run ... \
 
 The output columns are described in [docs/output.md](docs/output.md) and the method in [docs/method.md](docs/method.md).
 
+A small simulated data set with the expected output is in [examples/](examples/) (`bash examples/run.sh`).
+
 The scripts behind the manuscript results, including the simulated rearrangements, are in [analysis/](analysis/).
 
 ## Licence
