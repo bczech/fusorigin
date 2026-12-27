@@ -1,0 +1,8 @@
+id	genes	chr1	pos1	chr2	pos2	reads	caller
+S001	NAB1::UPF3A	chr2	190649982	chr13	114286302	rna_S001_0,rna_S001_1,rna_S001_2,rna_S001_3,rna_S001_4,rna_S001_5,rna_S001_6,rna_S001_7,rna_S001_8,rna_S001_9,rna_S001_10,rna_S001_11,rna_S001_12,rna_S001_13,rna_S001_14,rna_S001_15,rna_S001_16	sim
+S072	ZNF25::ZNF248	chr10	37971708	chr10	37838111	rna_S072_0,rna_S072_1,rna_S072_2,rna_S072_3,rna_S072_4,rna_S072_5,rna_S072_6,rna_S072_7,rna_S072_8	sim
+S122	DHFR::SSBP2	chr5	80637883	chr5	81461103	rna_S122_0,rna_S122_1,rna_S122_2,rna_S122_3,rna_S122_4,rna_S122_5,rna_S122_6,rna_S122_7,rna_S122_8	sim
+S151	FOXJ3::MSL3	chr1	42311050	chrX	11774980	rna_S151_0,rna_S151_1,rna_S151_2,rna_S151_3,rna_S151_4,rna_S151_5,rna_S151_6,rna_S151_7,rna_S151_8,rna_S151_9,rna_S151_10,rna_S151_11,rna_S151_12,rna_S151_13,rna_S151_14	sim
+S191	FAM98B::CRYBG1	chr15	38465403	chr6	106563764	rna_S191_0,rna_S191_1,rna_S191_2,rna_S191_3,rna_S191_4,rna_S191_5,rna_S191_6,rna_S191_7,rna_S191_8,rna_S191_9,rna_S191_10,rna_S191_11,rna_S191_12,rna_S191_13,rna_S191_14,rna_S191_15,rna_S191_16	sim
+S231	PLA2G4C::SULT2A1	chr19	48052997	chr19	47883785	rna_S231_0,rna_S231_1,rna_S231_2,rna_S231_3,rna_S231_4,rna_S231_5,rna_S231_6,rna_S231_7,rna_S231_8,rna_S231_9,rna_S231_10,rna_S231_11,rna_S231_12,rna_S231_13	sim
+S291	PAIP2::CBFB	chr5	139341980	chr16	67098710	rna_S291_0,rna_S291_1,rna_S291_2,rna_S291_3,rna_S291_4,rna_S291_5,rna_S291_6,rna_S291_7,rna_S291_8,rna_S291_9,rna_S291_10,rna_S291_11,rna_S291_12,rna_S291_13,rna_S291_14,rna_S291_15	sim

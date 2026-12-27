@@ -8,3 +8,4 @@ dist/
 uv.lock
 .serena/
 .DS_Store
+examples/out.tsv

@@ -1,0 +1,8 @@
+event	type	origin	genes	chr_A	bp_A	strand_A	chr_B	bp_B	strand_B	hap_A	hap_B	insert_bp	chain	segdup
+S001	translocation	somatic	NAB1::UPF3A	chr2	190652571	+	chr13	114285472	+	1	1	0		no
+S072	deletion	germline	ZNF25::ZNF248	chr10	37961157	-	chr10	37844038	-	1	1	0		no
+S122	duplication	germline	DHFR::SSBP2	chr5	80637118	-	chr5	81464039	-	0	0	0		no
+S151	insertion	somatic	FOXJ3::MSL3	chr1	42307136	-	chrX	11773467	+	0	0	395		no
+S191	chain	somatic	FAM98B::CRYBG1	chr15	38469699	+	chr6	106562042	+	0	0	0	chr11:29866545-29870955:-	no
+S231	readthrough	none	PLA2G4C::SULT2A1	chr19	48091520	-	chr19	47872247	-	0	0	0		no
+S291	wrong_orientation	somatic	PAIP2::CBFB	chr5	139352493	+	chr16	67083980	+	0	0	0		no
